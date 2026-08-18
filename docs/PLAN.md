@@ -148,7 +148,7 @@ Everything else in first-tasks survives unchanged.
 
 ### T9b — Evidence store [v0.2]
 **Needs:** T4b, T7, ADR-0012 · **Blocks:** T23
-**Done when:** per first-tasks, **amended per AUDIT C8**: anchors signed by the configured key provider, provider recorded per record; third-party verification procedure documented and exercised on a clean machine; disk-exhaustion behaviour implemented per the founder's answer to AUDIT G4 (a genuinely new decision surfaced by T0.1 — candidates documented in `docs/evidence-store.md` § "Disk exhaustion", question open in the session-002 handoff; the answer is needed by T4b because compaction requires the record schema to represent payload-elided records); degraded time source recorded (evidence-store.md).
+**Done when:** per first-tasks, **amended per AUDIT C8**: anchors signed by the configured key provider, provider recorded per record; third-party verification procedure documented and exercised on a clean machine; disk-exhaustion behaviour implemented per ADR-0016 (chain compaction; decided by the founder 2026-08-18 — high-water mark, compaction records, in-retention full-disk stop; the payload-elided record representation lands in the T4b schema); degraded time source recorded (evidence-store.md).
 **Est:** 3–4 · **Constrained by:** evidence schema v1, ADR-0011, ADR-0012 · **Irreversible:** **yes** — record format + chain rules; first production chain is forever · **Proof:** host + QEMU (RTC absence = degraded-time path is actually the QEMU case)
 
 ### T10 — Zeek recipe + integration [v0.2]

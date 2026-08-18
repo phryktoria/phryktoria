@@ -44,12 +44,12 @@ sole source. A record whose time source was degraded says so.
 Expiry refuses export of aged records and writes the expiry to the chain. Nothing is
 silently deleted, and gaps are always visible.
 
-## Disk exhaustion — decision pending (AUDIT-001 G4)
-Refusing export reclaims zero bytes, so an append-only chain on finite storage needs a
-defined behaviour when the disk fills. The candidates are **chain compaction** (retain
-record hashes and anchors, drop payloads past retention — the chain stays verifiable)
-or a **hard failure mode** (stop recording, raise a security event; decide whether
-capture continues). This must be decided before T4b freezes the record schema, because
-compaction requires the schema to represent payload-elided records. "Disk full" on an
-evidence store is a security event either way, and its behaviour is chosen
-deliberately, not discovered.
+## Disk exhaustion — chain compaction (ADR-0016)
+Refusing export reclaims zero bytes, so the behaviour when the disk fills is defined:
+at a configured high-water mark, records past retention are **compacted** — payloads
+dropped, hashes and anchors retained, chain still verifiable — and the compaction is
+itself recorded with the affected sequence range. In-retention records are never
+compacted; if the disk fills with only those, the store stops accepting records and
+raises a persistent security event while capture continues. The record schema (T4b)
+must represent payload-elided records. Decided 2026-08-18; details and alternatives
+in ADR-0016.
