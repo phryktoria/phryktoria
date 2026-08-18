@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
+#
+# CLA assistant — configured but DORMANT until the CLA text is approved by
+# counsel (CLA.md is a draft; open-source ops task OS1 in docs/PLAN.md).
+# To activate: set the repository variable CLA_ENFORCEMENT to "true" and add a
+# repo-scoped PAT as the CLA_PERSONAL_ACCESS_TOKEN secret. Signatures are
+# stored on the cla-signatures branch of this repository.
+# Until activation, DCO (dco.yml) is the only enforced legal gate.
+name: cla
+on:
+  issue_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened, synchronize]
+jobs:
+  cla:
+    if: ${{ vars.CLA_ENFORCEMENT == 'true' && (github.event_name == 'pull_request_target' || contains(github.event.comment.body, 'I have read the CLA Document and I hereby sign the CLA')) }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: contributor-assistant/github-action@v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_PERSONAL_ACCESS_TOKEN }}
+        with:
+          path-to-signatures: signatures/cla.json
+          path-to-document: https://github.com/phryktoria/phryktoria/blob/main/CLA.md
+          branch: cla-signatures
+          allowlist: Dimitrios-Kafetzis,bot*
