@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Outis Labs">
+  <rect width="32" height="32" fill="#0E1620"/>
+  <path d="M4 24 L11 18 L18 23 L28 15" fill="none" stroke="#263544" stroke-width="1.5"/>
+  <path d="M16 6 q6 8 0 13 q-6 -5 0 -13 z" fill="#FFB238"/>
+</svg>

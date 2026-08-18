@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Development build: development signing keys, debug tooling, NOT for deployment.
+header:
+  version: 14
+  includes:
+    - phryktoria-rpi5.yml
+
+target: phryktoria-image
+
+local_conf_header:
+  dev: |
+    PHRYKTORIA_SIGNING_KEYS = "dev"
+    EXTRA_IMAGE_FEATURES += "tools-debug"

@@ -1,0 +1,10 @@
+# Outis Labs — coordinated vulnerability disclosure
+# RFC 9116. Update Expires before it lapses; a stale security.txt is worse than none.
+
+Contact: mailto:security@outislabs.com
+Contact: https://github.com/phryktoria/phryktoria/security/advisories/new
+Expires: 2027-08-17T00:00:00.000Z
+Preferred-Languages: en, el
+Canonical: https://outislabs.com/.well-known/security.txt
+Policy: https://outislabs.com/security.html
+# Encryption: https://outislabs.com/.well-known/pgp-key.txt   (add once the key exists)

@@ -1,0 +1,18 @@
+
+
+
+build/
+downloads/
+sstate-cache/
+tmp/
+*.log
+.kas/
+.venv/
+__pycache__/
+*.pyc
+
+# Never commit key material
+*.key
+*.pem
+*.p12
+keys/prod/

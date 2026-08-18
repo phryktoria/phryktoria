@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Placeholder: full image build via kas. Production signing keys are never available here.
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "TODO: install kas, build kas/phryktoria-rpi5-dev.yml"

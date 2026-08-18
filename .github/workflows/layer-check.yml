@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Placeholder: yocto-check-layer for all three layers (Yocto Project Compatible).
+name: layer-check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "TODO: yocto-check-layer meta-phryktoria-{core,distro,bsp}"

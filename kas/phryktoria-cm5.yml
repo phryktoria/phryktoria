@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: MIT
+# Product machine. Requires the carrier board described in docs/adr/0008.
+header:
+  version: 14
+  includes:
+    - phryktoria-base.yml
+
+machine: phryktoria-cm5
+target: phryktoria-image-full
+
+repos:
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: wrynose
+    layers:
+      .:

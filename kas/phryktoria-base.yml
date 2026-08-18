@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+header:
+  version: 14
+
+distro: phryktoria
+target: phryktoria-image-minimal
+
+repos:
+  phryktoria:
+
+  poky:
+    url: https://git.yoctoproject.org/poky
+    # TODO: pin to a wrynose SHA before the first release build
+    branch: wrynose
+    layers:
+      meta:
+      meta-poky:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+
+  meta-security:
+    url: https://git.yoctoproject.org/meta-security
+    branch: wrynose
+    layers:
+      .:
+
+  meta-rauc:
+    url: https://github.com/rauc/meta-rauc.git
+    branch: wrynose
+    layers:
+      .:
+
+local_conf_header:
+  standard: |
+    CONF_VERSION = "2"
+    INHERIT += "create-spdx cve-check"
+    IMAGE_FSTYPES = "wic.bz2 wic.bmap"
