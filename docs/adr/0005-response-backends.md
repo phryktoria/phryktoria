@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # ADR-0005: Pluggable response backends with a central policy engine
 
 **Status:** accepted

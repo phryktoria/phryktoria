@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # phry-packd
 
 Domain pack and entitlement manager. Verifies signatures, mounts pack content, and decides

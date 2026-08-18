@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # ADR-0003: Yocto release and build tooling
 
 **Status:** accepted

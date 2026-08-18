@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # ADR-0009: Company, copyright and trademark ownership
 
 **Status:** accepted (trademark clearance outstanding)

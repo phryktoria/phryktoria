@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Code of Conduct
 
 This project adopts the Contributor Covenant v2.1.

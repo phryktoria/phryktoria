@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # EU Cyber Resilience Act — compliance notes
 
 *Not legal advice. Confirm everything here with counsel before placing a product on the

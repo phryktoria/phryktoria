@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Contributor Licence Agreement
 
 **Status: draft — must be reviewed by counsel before the first external contribution

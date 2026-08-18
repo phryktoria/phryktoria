@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
 # SPDX-License-Identifier: MIT
 # Placeholder: yocto-check-layer for all three layers (Yocto Project Compatible).
 name: layer-check

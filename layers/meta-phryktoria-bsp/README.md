@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # meta-phryktoria-bsp
 
 Machine configuration and tuning for `raspberrypi5` (development) and

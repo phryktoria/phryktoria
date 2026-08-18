@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # meta-phryktoria-core
 
 Recipes for Phryktoria's own software and for third-party detection tools that need

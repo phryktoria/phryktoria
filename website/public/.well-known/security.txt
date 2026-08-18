@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
 # Outis Labs — coordinated vulnerability disclosure
 # RFC 9116. Update Expires before it lapses; a stale security.txt is worse than none.
 

@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # ADR-0008: Hardware platform — Pi 5 for development, CM5 for product
 
 **Status:** accepted

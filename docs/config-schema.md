@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Configuration schema
 
 `/etc/phryktoria/config.toml` is the single source of truth. `phry-configd` validates

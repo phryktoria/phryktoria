@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Normalised alert schema
 
 Every detector — Suricata, Zeek, `phry-infer`, optional Slips — emits this shape onto

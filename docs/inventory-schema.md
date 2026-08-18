@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Asset inventory schema
 
 Implemented by `phry-inventory`. Defined in v0.1 because it cannot be reconstructed from

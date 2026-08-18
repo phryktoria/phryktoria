@@ -1,11 +1,16 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Coding standards
 
 ## Every file
 
+<!-- REUSE-IgnoreStart -->
 ```
 # SPDX-FileCopyrightText: © 2026 Outis Labs
 # SPDX-License-Identifier: AGPL-3.0-only      (or MIT / CC-BY-4.0 per LICENSE.md)
 ```
+<!-- REUSE-IgnoreEnd -->
 
 ## Languages
 

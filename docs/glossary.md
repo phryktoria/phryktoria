@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Glossary
 
 **Phryktoria (φρυκτωρία)** — ancient Greek beacon-relay network; towers on mountaintops

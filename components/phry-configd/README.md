@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # phry-configd
 
 Owns `/etc/phryktoria/config.toml` — the single source of truth — validates it against a

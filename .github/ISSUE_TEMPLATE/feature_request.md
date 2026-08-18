@@ -3,6 +3,8 @@ name: Feature request
 about: Propose something new
 labels: enhancement
 ---
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
 
 **Problem:**
 **Proposed solution:**

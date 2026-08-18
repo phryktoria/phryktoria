@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
 # SPDX-License-Identifier: MIT
 # Development build: development signing keys, debug tooling, NOT for deployment.
 header:

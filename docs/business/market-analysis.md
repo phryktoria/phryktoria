@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Market analysis: Phryktoria / Outis Labs
 
 **Date:** 17/08/2026 · **Status:** working document

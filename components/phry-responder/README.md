@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # phry-responder
 
 Policy engine plus pluggable response backends. Decides *whether* to act; backends

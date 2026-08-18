@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # meta-phryktoria-distro
 
 The `phryktoria` DISTRO definition, image recipes and security posture.

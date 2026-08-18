@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Threat model
 
 *A Paraphryktoreuomenos (παραφρυκτωρευόμενος) was, in ancient Greek, "one who sends

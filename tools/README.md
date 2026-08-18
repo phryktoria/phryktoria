@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # tools
 
 Helper scripts for development and release. MIT licensed.

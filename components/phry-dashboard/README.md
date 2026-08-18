@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # phry-dashboard
 
 LAN-local web UI and API. Single binary with an embedded SPA; no external SIEM.

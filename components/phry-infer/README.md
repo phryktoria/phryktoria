@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+
 # phry-infer
 
 Native ONNX/tflite anomaly detection over Zeek connection features. Bounded memory, no

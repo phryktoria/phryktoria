@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Domain packs
 
 The unit of vertical expansion (ADR-0010). Adding maritime, industrial OT or clinical

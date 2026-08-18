@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Testing strategy
 
 Three layers, cheapest first. The point of the abstractions in `ARCHITECTURE.md` is that

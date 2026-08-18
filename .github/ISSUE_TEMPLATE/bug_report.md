@@ -3,6 +3,8 @@ name: Bug report
 about: Something does not work
 labels: bug
 ---
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: MIT -->
 
 **Do not report vulnerabilities here** — see `SECURITY.md`.
 

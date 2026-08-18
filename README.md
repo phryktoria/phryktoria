@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # Phryktoria
 
 **A Yocto-based network security monitoring appliance for Raspberry Pi 5 / CM5.**

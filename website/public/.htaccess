@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
 # Outis Labs — Apache configuration for GoDaddy shared hosting (cPanel).
 # Upload with the site; hidden files must be visible in File Manager to see it.
 

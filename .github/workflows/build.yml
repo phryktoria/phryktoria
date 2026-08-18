@@ -1,3 +1,4 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
 # SPDX-License-Identifier: MIT
 # Placeholder: full image build via kas. Production signing keys are never available here.
 name: build

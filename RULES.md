@@ -1,3 +1,6 @@
+<!-- SPDX-FileCopyrightText: © 2026 Outis Labs -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
 # RULES.md — Working agreement for the Phryktoria repository
 
 This file is the entry point for any work in this repository.
