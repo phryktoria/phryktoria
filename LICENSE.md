@@ -7,8 +7,10 @@ identifier; the authoritative mapping is:
 |---|---|---|
 | `layers/**` | `MIT` | Yocto community norm; recipes carry no moat and reuse is the point |
 | `components/**` | `AGPL-3.0-only` | Our application code; the network clause protects the commercial model |
-| `docs/**` | `CC-BY-4.0` | Frictionless reuse |
+| `docs/**`, root `*.md`, `website/**` pages and docs | `CC-BY-4.0` | Frictionless reuse |
 | `kas/**`, `tools/**` | `MIT` | Build tooling |
+| `.github/**`, repo dotfiles, website CSS/JS and plumbing | `MIT` | Tooling and config |
+| `website/public/assets/img/**` (brand images) | `LicenseRef-Outis-Labs-Brand` | Trademark artwork is all rights reserved — the software licence grants no trademark rights (ADR-0015, `GOVERNANCE.md`) |
 
 Full licence texts are in `LICENSES/` (REUSE-compatible layout).
 

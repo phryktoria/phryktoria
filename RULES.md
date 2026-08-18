@@ -44,8 +44,10 @@ is permanently open and `docs/adr/0002-licensing.md` for the licence split.
 |---|---|
 | `layers/**` (recipes, .bb, .bbappend, conf) | `MIT` |
 | `components/**` (application code) | `AGPL-3.0-only` |
-| `docs/**` | `CC-BY-4.0` |
+| `docs/**`, root `*.md`, `website/**` pages and docs | `CC-BY-4.0` |
 | `kas/**`, `tools/**` | `MIT` |
+| `.github/**`, repo dotfiles, website CSS/JS and plumbing (`.htaccess`, `robots.txt`, `sitemap.xml`, `security.txt`) | `MIT` |
+| Brand images (`website/public/assets/img/**`) | `LicenseRef-Outis-Labs-Brand` — all rights reserved (ADR-0015) |
 
 Copyright line on every file: `SPDX-FileCopyrightText: © 2026 Outis Labs`
 
