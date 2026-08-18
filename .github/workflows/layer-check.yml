@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: echo "TODO: yocto-check-layer meta-phryktoria-{core,distro,bsp}"
+      - run: 'echo "TODO: yocto-check-layer meta-phryktoria-{core,distro,bsp}"'

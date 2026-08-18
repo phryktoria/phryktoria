@@ -8,4 +8,4 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: echo "TODO: install kas, build kas/phryktoria-rpi5-dev.yml"
+      - run: 'echo "TODO: install kas, build kas/phryktoria-rpi5-dev.yml"'
