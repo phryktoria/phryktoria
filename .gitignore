@@ -16,3 +16,5 @@ __pycache__/
 *.pem
 *.p12
 keys/prod/
+# …except the PUBLIC halves of development keys (docs/security-architecture.md):
+!keys/dev/*.pub.pem
