@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:entitlement",
+  "title": "Entitlement",
+  "description": "Names the packs a specific device is entitled to run (ADR-0010). Bound to device identity via the key-provider abstraction (ADR-0012) and verifiable fully offline. The signature covers the RFC 8785 canonical form of this document minus the \"signature\" member, Ed25519 (ADR-0018). Expiry degrades gracefully — detection never stops; expiry behaviour is policy in phry-packd, not data here. Normative per ADR-0017.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "entitlement_id",
+    "tenant_id",
+    "device",
+    "packs",
+    "issued_at",
+    "expires_at",
+    "issuer",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "entitlement_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identity", "key_provider"],
+      "properties": {
+        "identity": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 fingerprint of the device certificate (public key generated in the device's key provider and never exported)"
+        },
+        "key_provider": {
+          "enum": ["tpm", "file"],
+          "description": "Provider class holding the device identity key (ADR-0012); file-backed identities are development-grade"
+        }
+      }
+    },
+    "packs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "version_range"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "version_range": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9A-Za-z.<>=^~ *-]+$",
+            "description": "Semver comparator range of entitled pack versions"
+          }
+        }
+      }
+    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "null means perpetual"
+    },
+    "issuer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key_id"],
+      "properties": {
+        "key_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Fingerprint of the issuing public key; the trust store shipping that key is firmware, enabling fully offline verification"
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "ed25519" },
+        "value": { "type": "string", "contentEncoding": "base64", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "seq": 311,
+  "prev_hash": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f809",
+  "timestamp": { "time": "2025-06-30T04:00:00Z", "source": "ntp", "degraded": true },
+  "tenant_id": "default",
+  "kind": "health",
+  "subject": "phry-busd",
+  "payload": { "state": "degraded" },
+  "payload_hash": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+  "elided": true,
+  "hash": "7d1e4a9c2f5b8e0d3a6c9f2b5e8d1a4c7f0b3e6d9a2c5f8b1e4d7a0c3f6b9e2d"
+}

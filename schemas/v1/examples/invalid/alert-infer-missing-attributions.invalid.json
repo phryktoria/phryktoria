@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "0d5a9b62-31c7-4e8a-8f0d-6c2e9b7a5f31",
+  "timestamp": "2026-08-19T09:20:33.002Z",
+  "detector": "infer",
+  "detector_version": "conn-anomaly-v1/1.2.0",
+  "severity": 3,
+  "confidence": 0.87,
+  "tenant_id": "default",
+  "baseline_state": "ready",
+  "category": "anomalous-egress",
+  "signature": "conn-anomaly:egress-volume",
+  "src": { "ip": "192.168.20.31" },
+  "dst": { "ip": "198.51.100.9", "port": 8443 },
+  "suggested_action": "monitor"
+}

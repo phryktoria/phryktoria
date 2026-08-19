@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:pack-manifest",
+  "title": "Domain pack manifest",
+  "description": "manifest.json of a domain pack (ADR-0010). Deliberately contains NO signature field: the pack ships manifest.json + manifest.sig, a detached Ed25519 signature over the RFC 8785 canonical form of the whole manifest — which includes the per-file digests map, so name, version, dependencies and all content are protected (ADR-0018). Normative per ADR-0017; docs/domain-packs.md is explanatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "name",
+    "version",
+    "requires",
+    "provides",
+    "digests"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Pack identity, e.g. \"generic-it\", \"maritime\""
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$",
+      "description": "Semantic version of the pack; packs version independently of the firmware"
+    },
+    "description": { "type": "string" },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["core"],
+      "properties": {
+        "core": { "$ref": "#/$defs/semverRange" },
+        "zeek": { "$ref": "#/$defs/semverRange" }
+      }
+    },
+    "provides": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["dissectors", "detection", "classification", "compliance", "reports", "vocabulary", "baselines"]
+      }
+    },
+    "protocols": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "compliance_frameworks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "digests": {
+      "type": "object",
+      "minProperties": 1,
+      "description": "SHA-256 of every file in the pack, keyed by path relative to the pack root. Covered by the detached signature, so content cannot be swapped under an intact manifest.",
+      "propertyNames": {
+        "pattern": "^(?!/)(?!\\.\\.)[^\\0]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    }
+  },
+  "$defs": {
+    "semverRange": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Semver comparator range, e.g. \">=1.0.0 <2.0.0\"",
+      "pattern": "^[0-9A-Za-z.<>=^~ *-]+$"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:update-bundle",
+  "title": "Update bundle manifest (draft)",
+  "$comment": "DRAFT status — see schemas/README.md. This is the update-transport abstraction's bundle shape; it hardens to frozen when the first consumer lands (rule updates at T6) and may change without a version bump until then.",
+  "description": "bundle.json of an update bundle: the single transport-agnostic unit for rule, model, pack, CVE-feed and firmware updates, identical over the network and on removable media (air-gapped operation is the target case, not an edge case). Ships as bundle.json + bundle.sig, a detached Ed25519 signature over the RFC 8785 canonical form of the whole manifest (ADR-0018).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "bundle_id",
+    "kind",
+    "version",
+    "created_at",
+    "artifacts"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "bundle_id": { "type": "string", "format": "uuid" },
+    "kind": {
+      "enum": ["rules", "models", "pack", "cve-feed", "firmware"]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version of the delivered content (ruleset date, model version, pack semver, feed date, firmware release)"
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "min_core_version": {
+      "type": "string",
+      "description": "Semver comparator range; a device outside it refuses the bundle",
+      "pattern": "^[0-9A-Za-z.<>=^~ *-]+$"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256", "size_bytes"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?!/)(?!\\.\\.)[^\\0]+$",
+            "description": "Relative to the bundle root"
+          },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

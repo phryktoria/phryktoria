@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:evidence-record",
+  "title": "Evidence store record",
+  "description": "Append-only, hash-chained record (ADR-0011, ADR-0016). The record hash is computed over the RFC 8785 canonical form of the record minus the \"hash\" member (ADR-0018); the payload contributes via payload_hash, never directly — this is what makes compaction (payload elision) possible without breaking the chain. Normative per ADR-0017; docs/evidence-store.md is explanatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "seq",
+    "prev_hash",
+    "timestamp",
+    "tenant_id",
+    "kind",
+    "subject",
+    "payload_hash",
+    "hash"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonic, gapless"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the previous record; all zeros for the genesis record"
+    },
+    "timestamp": { "$ref": "#/$defs/timestamp" },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "enum": ["finding", "config", "action", "update", "entitlement", "health", "compaction"]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Asset reference, flow reference, or component name"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Kind-specific content. Absent if and only if elided is true (compacted past retention, ADR-0016)."
+    },
+    "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the RFC 8785 canonical form of payload. Always present, so the chain verifies whether or not the payload itself is retained."
+    },
+    "elided": {
+      "type": "boolean",
+      "default": false,
+      "description": "True on records whose payload was compacted away past retention (ADR-0016). The record hash is unchanged by elision."
+    },
+    "pack": {
+      "type": "string",
+      "description": "Domain pack that produced it, if any"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 over the JCS form of this record minus this member and minus \"payload\" (payload_hash stands in for it) and minus \"elided\""
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "elided": { "const": true } }, "required": ["elided"] },
+      "then": { "not": { "required": ["payload"] } },
+      "else": { "required": ["payload"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "compaction" } } },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "required": ["from_seq", "to_seq", "reason"],
+            "properties": {
+              "from_seq": { "type": "integer", "minimum": 0 },
+              "to_seq": { "type": "integer", "minimum": 0 },
+              "reason": { "type": "string", "minLength": 1 },
+              "reclaimed_bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "source", "degraded"],
+      "description": "Trustworthy time is a hardware dependency; a record whose time source was degraded says so",
+      "properties": {
+        "time": { "type": "string", "format": "date-time" },
+        "source": { "enum": ["rtc", "gnss", "ntp", "monotonic", "unknown"] },
+        "degraded": { "type": "boolean" }
+      }
+    }
+  }
+}

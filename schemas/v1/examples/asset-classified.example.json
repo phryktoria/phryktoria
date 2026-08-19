@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "asset_id": "ast-0007",
+  "tenant_id": "default",
+  "identifiers": {
+    "mac": ["00:1c:06:2a:77:e0"],
+    "oui_vendor": "Siemens Numerical Control Ltd.",
+    "ipv4": ["192.168.20.31"],
+    "hostnames": ["plc-line2"]
+  },
+  "classification": {
+    "type": "plc",
+    "role": "line-controller",
+    "pack": "generic-it",
+    "confidence": "high"
+  },
+  "vendor": "Siemens",
+  "model": "S7-1200",
+  "firmware_version": "4.5.2",
+  "protocols": [
+    { "protocol": "s7comm", "count": 148211 },
+    { "protocol": "arp", "count": 5031 }
+  ],
+  "first_seen": "2026-07-02T11:40:12Z",
+  "last_seen": "2026-08-19T09:20:33Z",
+  "segment": { "capture_point": "span0", "vlan": 20 },
+  "baseline_state": {
+    "approved": true,
+    "approved_at": "2026-07-10T08:00:00Z",
+    "snapshot": { "protocols": ["s7comm", "arp"], "firmware_version": "4.5.2" }
+  },
+  "changes": [
+    {
+      "timestamp": "2026-07-09T14:02:51Z",
+      "field": "firmware_version",
+      "old": "4.5.1",
+      "new": "4.5.2",
+      "source": "s7comm-banner"
+    }
+  ],
+  "cve_matches": [
+    {
+      "cve_id": "CVE-2024-38876",
+      "matched_version": "4.5.2",
+      "feed_date": "2026-08-11",
+      "confidence": "medium",
+      "evidence": "version string from s7comm identification response matches affected range <=4.5.3"
+    }
+  ]
+}

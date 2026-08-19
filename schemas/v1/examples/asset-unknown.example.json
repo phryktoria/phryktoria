@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "asset_id": "ast-0219",
+  "tenant_id": "default",
+  "identifiers": {
+    "mac": ["dc:a6:32:9b:00:41"],
+    "ipv4": ["192.168.20.177"]
+  },
+  "classification": {
+    "type": "unknown",
+    "confidence": "unknown"
+  },
+  "protocols": [
+    { "protocol": "dns", "count": 42 }
+  ],
+  "first_seen": "2026-08-18T22:10:05Z",
+  "last_seen": "2026-08-19T02:44:19Z",
+  "changes": []
+}

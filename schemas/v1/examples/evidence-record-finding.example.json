@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "seq": 4182,
+  "prev_hash": "9c4f1e2ab0d83765c1a90eddc4b2f6183a5074e9d21c8fb0a6d3e5c7189b4f02",
+  "timestamp": { "time": "2026-08-19T09:14:08Z", "source": "rtc", "degraded": false },
+  "tenant_id": "default",
+  "kind": "finding",
+  "subject": "ast-0142",
+  "payload": {
+    "alert_id": "7f9c2ba4-e88f-4a3c-9d1e-0b6f2a8c4d10",
+    "severity": 4,
+    "category": "command-and-control",
+    "signature": "ET MALWARE Cobalt Strike Beacon Observed",
+    "src_asset_ref": "ast-0142",
+    "dst_asset_ref": null
+  },
+  "payload_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "elided": false,
+  "hash": "5b0c8a1de9f24376a8b1c05d4e7f2a9c3d6e0b8f1a4c7d2e5f8a1b4c7d0e3f6a"
+}

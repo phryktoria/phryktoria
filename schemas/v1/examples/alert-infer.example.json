@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "0d5a9b62-31c7-4e8a-8f0d-6c2e9b7a5f31",
+  "timestamp": "2026-08-19T09:20:33.002Z",
+  "detector": "infer",
+  "detector_version": "conn-anomaly-v1/1.2.0",
+  "severity": 3,
+  "confidence": 0.87,
+  "attributions": [
+    { "feature": "bytes_out_per_hour", "weight": 0.61, "baseline": "median 4.2 MB, observed 310 MB" },
+    { "feature": "unique_dst_ports", "weight": 0.24, "baseline": "median 3, observed 41" },
+    { "feature": "conn_duration_p95", "weight": 0.15, "baseline": "p95 12s, observed 04s" }
+  ],
+  "tenant_id": "default",
+  "baseline_state": "ready",
+  "category": "anomalous-egress",
+  "signature": "conn-anomaly:egress-volume",
+  "src": {
+    "ip": "192.168.20.31",
+    "mac": "00:1c:06:2a:77:e0",
+    "asset_ref": "ast-0007"
+  },
+  "dst": {
+    "ip": "198.51.100.9",
+    "port": 8443
+  },
+  "proto": "tcp",
+  "flow_id": "1873544762129388",
+  "suggested_action": "monitor"
+}

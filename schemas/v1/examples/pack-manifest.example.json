@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "generic-it",
+  "version": "0.1.0",
+  "description": "Generic IT classification and detection content; ships open so the free product is genuinely useful",
+  "requires": {
+    "core": ">=0.3.0 <1.0.0",
+    "zeek": ">=7.0.0"
+  },
+  "provides": ["detection", "classification", "vocabulary"],
+  "protocols": ["dns", "http", "tls", "smb"],
+  "compliance_frameworks": [],
+  "digests": {
+    "detection/local.rules": "6a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f9",
+    "classification/rules.json": "90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f",
+    "vocabulary/labels.json": "e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7"
+  }
+}

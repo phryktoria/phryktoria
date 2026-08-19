@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
+# JSON cannot carry comment headers; SPDX info for schema and example files is
+# declared here instead (REUSE spec 3.3, ADR-0017).
+version = 1
+
+[[annotations]]
+path = "schemas/**/*.json"
+SPDX-FileCopyrightText = "© 2026 Outis Labs"
+SPDX-License-Identifier = "MIT"

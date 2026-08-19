@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:asset",
+  "title": "Asset inventory record",
+  "description": "Passively observed device record maintained by phry-inventory (ADR-0011: strictly passive, unknown is a valid answer). Normative per ADR-0017; docs/inventory-schema.md is explanatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "asset_id",
+    "tenant_id",
+    "identifiers",
+    "classification",
+    "first_seen",
+    "last_seen",
+    "changes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable local identifier; referenced by alerts as src/dst asset_ref"
+    },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "identifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mac": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$" }
+        },
+        "oui_vendor": { "type": "string" },
+        "ipv4": { "type": "array", "items": { "type": "string", "format": "ipv4" } },
+        "ipv6": { "type": "array", "items": { "type": "string", "format": "ipv6" } },
+        "hostnames": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "confidence"],
+      "description": "Vocabulary comes from the active domain pack; core knows nothing about ECDIS or PLCs",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Pack-supplied device type, or \"unknown\""
+        },
+        "role": { "type": "string" },
+        "pack": {
+          "type": "string",
+          "description": "Pack whose rules produced this classification; absent for \"unknown\""
+        },
+        "confidence": {
+          "enum": ["confirmed", "high", "medium", "low", "unknown"],
+          "description": "Never guess with false confidence; a device matching no rule is \"unknown\""
+        }
+      }
+    },
+    "vendor": { "type": "string" },
+    "model": { "type": "string" },
+    "firmware_version": {
+      "type": "string",
+      "description": "Populated only where traffic reveals it; the basis for passive CVE correlation"
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["protocol", "count"],
+        "properties": {
+          "protocol": { "type": "string", "minLength": 1 },
+          "count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "first_seen": { "type": "string", "format": "date-time" },
+    "last_seen": { "type": "string", "format": "date-time" },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capture_point": { "type": "string" },
+        "vlan": { "type": "integer", "minimum": 0, "maximum": 4095 }
+      }
+    },
+    "baseline_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["approved"],
+      "description": "Approved golden state, for drift detection",
+      "properties": {
+        "approved": { "type": "boolean" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "snapshot": { "type": "object" }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "description": "Append-only history of field changes — the question OT operators actually ask",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["timestamp", "field", "new"],
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "field": { "type": "string", "minLength": 1 },
+          "old": {},
+          "new": {},
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "cve_matches": {
+      "type": "array",
+      "description": "Advisory, and states its evidence: a false \"you are vulnerable\" is expensive",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cve_id", "matched_version", "feed_date", "confidence"],
+        "properties": {
+          "cve_id": { "type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$" },
+          "matched_version": { "type": "string", "minLength": 1 },
+          "feed_date": { "type": "string", "format": "date" },
+          "confidence": { "enum": ["confirmed", "high", "medium", "low"] },
+          "evidence": { "type": "string" }
+        }
+      }
+    }
+  }
+}

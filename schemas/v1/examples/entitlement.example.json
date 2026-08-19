@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "entitlement_id": "3b1f5a7c-9e2d-4b6f-8a0c-2e4d6f8a0b1c",
+  "tenant_id": "default",
+  "device": {
+    "identity": "4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c30",
+    "key_provider": "tpm"
+  },
+  "packs": [
+    {
+      "name": "maritime",
+      "version_range": ">=1.0.0 <2.0.0"
+    }
+  ],
+  "issued_at": "2026-08-01T00:00:00Z",
+  "expires_at": "2027-08-01T00:00:00Z",
+  "issuer": {
+    "key_id": "b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071829a40"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "value": "Qm8vR2wA0pT6nE9cL3bV5dS7fG1hJ4kM6oP8qN0rZ2tX4uW6yB8vD0aE5gI7iK9mO1sQ3wC5ekzJ4Yx1u=="
+  }
+}

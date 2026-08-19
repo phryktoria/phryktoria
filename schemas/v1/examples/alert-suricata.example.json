@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "7f9c2ba4-e88f-4a3c-9d1e-0b6f2a8c4d10",
+  "timestamp": "2026-08-19T09:14:07.421Z",
+  "detector": "suricata",
+  "detector_version": "7.0.6",
+  "severity": 4,
+  "confidence": 1.0,
+  "tenant_id": "default",
+  "category": "command-and-control",
+  "signature": "ET MALWARE Cobalt Strike Beacon Observed",
+  "src": {
+    "ip": "192.168.20.14",
+    "port": 49812,
+    "mac": "b8:27:eb:4f:1a:9c",
+    "asset_ref": "ast-0142"
+  },
+  "dst": {
+    "ip": "203.0.113.77",
+    "port": 443,
+    "hostname": "cdn.example.net"
+  },
+  "proto": "tcp",
+  "flow_id": "1873544762129041",
+  "evidence": {
+    "eve": { "alert": { "signature_id": 2032281, "rev": 4 } }
+  },
+  "suggested_action": "block_flow"
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:evidence-anchor",
+  "title": "Evidence chain anchor",
+  "description": "Periodic signed statement over the chain head (ADR-0011). The signature covers the RFC 8785 canonical form of this document minus the \"signature\" member (ADR-0018). The key provider class is recorded per ADR-0012: file-backed anchors are development-grade and say so. Normative per ADR-0017.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "anchor_id",
+    "tenant_id",
+    "chain",
+    "timestamp",
+    "key_provider",
+    "key_id",
+    "grade",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "anchor_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "head_hash"],
+      "properties": {
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "seq of the record this anchor commits to"
+        },
+        "head_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "hash of that record"
+        }
+      }
+    },
+    "timestamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "source", "degraded"],
+      "properties": {
+        "time": { "type": "string", "format": "date-time" },
+        "source": { "enum": ["rtc", "gnss", "ntp", "monotonic", "unknown"] },
+        "degraded": { "type": "boolean" }
+      }
+    },
+    "key_provider": {
+      "enum": ["tpm", "file"],
+      "description": "Provider class that holds the signing key (ADR-0012)"
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fingerprint (SHA-256, lowercase hex) of the signing public key"
+    },
+    "grade": {
+      "enum": ["production", "development"],
+      "description": "Honesty label mirroring degraded-time handling: file-backed keys are always development-grade"
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": {
+          "enum": ["ed25519", "ecdsa-p256-sha256"],
+          "description": "ecdsa-p256-sha256 on TPM-held keys, ed25519 on file-backed keys (ADR-0018)"
+        },
+        "value": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "key_provider": { "const": "file" } } },
+      "then": { "properties": { "grade": { "const": "development" } } }
+    }
+  ]
+}

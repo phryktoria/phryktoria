@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:phryktoria:schema:v1:alert",
+  "title": "Normalised alert",
+  "description": "Every detector emits this shape onto the alert bus (ADR-0013). Normative per ADR-0017; docs/alert-schema.md is explanatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "timestamp",
+    "detector",
+    "detector_version",
+    "severity",
+    "tenant_id",
+    "category",
+    "signature",
+    "src",
+    "dst",
+    "suggested_action"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable, used in audit records"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC, from the capture, not wall clock at emit"
+    },
+    "detector": {
+      "enum": ["suricata", "zeek", "infer", "slips"]
+    },
+    "detector_version": { "type": "string", "minLength": 1 },
+    "severity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Normalised across detectors; mapping tables live beside each adapter and are unit-tested"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1.0,
+      "description": "ML detectors must populate this; signature detectors default to 1.0"
+    },
+    "attributions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Required for detector \"infer\": the features that drove the decision. An alert nobody can explain is one nobody can act on.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["feature", "weight"],
+        "properties": {
+          "feature": { "type": "string", "minLength": 1 },
+          "weight": { "type": "number" },
+          "baseline": {
+            "type": "string",
+            "description": "The baseline value or distribution deviated from, rendered as text"
+          }
+        }
+      }
+    },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "pack": {
+      "type": "string",
+      "description": "Domain pack that supplied the detection, if any"
+    },
+    "baseline_state": {
+      "enum": ["learning", "ready", "degraded"],
+      "description": "ML alerts during \"learning\" are suppressed by default"
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Coarse taxonomy, mapped to MITRE ATT&CK where possible"
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Rule name, notice type, or model output label"
+    },
+    "src": { "$ref": "#/$defs/endpoint" },
+    "dst": { "$ref": "#/$defs/endpoint" },
+    "proto": { "type": "string" },
+    "flow_id": {
+      "type": "string",
+      "description": "Correlates alerts to the same connection"
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Detector-specific payload, opaque to consumers. Attacker-controlled by definition: never rendered without escaping."
+    },
+    "suggested_action": {
+      "enum": ["none", "monitor", "block_src", "block_flow"],
+      "description": "A suggestion only; the responder policy engine decides"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "detector": { "const": "infer" } } },
+      "then": { "required": ["confidence", "attributions", "baseline_state"] }
+    }
+  ],
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ip": {
+          "type": "string",
+          "anyOf": [{ "format": "ipv4" }, { "format": "ipv6" }]
+        },
+        "port": { "type": "integer", "minimum": 0, "maximum": 65535 },
+        "mac": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{2}:){5}[0-9a-f]{2}$"
+        },
+        "hostname": { "type": "string" },
+        "asset_ref": {
+          "type": "string",
+          "description": "Inventory asset_id for this endpoint where known"
+        }
+      }
+    }
+  }
+}

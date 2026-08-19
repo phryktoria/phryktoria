@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "anchor_id": "f0e1d2c3-b4a5-4968-8776-655443322110",
+  "tenant_id": "default",
+  "chain": {
+    "seq": 9124,
+    "head_hash": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90"
+  },
+  "timestamp": { "time": "2026-08-19T05:00:00Z", "source": "gnss", "degraded": false },
+  "key_provider": "tpm",
+  "key_id": "0718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6",
+  "grade": "production",
+  "signature": {
+    "algorithm": "ecdsa-p256-sha256",
+    "value": "MEUCIQDx3m0T5nK8vQ1wA2pB6cE9dL4fV7gS0hJ3kM5oP8qNAiB0rZ2tX4uW6yC8vD0aE5gI7iK9mO1sQ3wD5e=="
+  }
+}

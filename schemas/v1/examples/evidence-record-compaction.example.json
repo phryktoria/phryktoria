@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "seq": 5000,
+  "prev_hash": "5b0c8a1de9f24376a8b1c05d4e7f2a9c3d6e0b8f1a4c7d2e5f8a1b4c7d0e3f6a",
+  "timestamp": { "time": "2026-08-19T03:00:00Z", "source": "rtc", "degraded": false },
+  "tenant_id": "default",
+  "kind": "compaction",
+  "subject": "phry-evidence",
+  "payload": {
+    "from_seq": 200,
+    "to_seq": 640,
+    "reason": "high-water mark 90% reached; records past 400-day retention compacted",
+    "reclaimed_bytes": 73400320
+  },
+  "payload_hash": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+  "elided": false,
+  "hash": "3e6d9a2c5f8b1e4d7a0c3f6b9e2d5a8c1f4b7e0d3a6c9f2b5e8d1a4c7f0b3e6d"
+}
