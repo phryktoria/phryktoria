@@ -28,9 +28,9 @@ unknown keys are an error, not a warning, matching the config philosophy.
 
 - Every document carries an integer `schema_version`; every schema pins it with
   `const`.
-- **v1 freezes when the founder approves the shapes at task T4b.** After the
-  freeze, *any* change to a schema — additive included, because unknown keys
-  are rejected — is a new `schema_version` and a new `schemas/v<N>/` directory.
+- **v1 froze on 2026-08-19, approved by the founder at task T4b.** From here,
+  *any* change to a v1 schema — additive included, because unknown keys are
+  rejected — is a new `schema_version` and a new `schemas/v<N>/` directory.
   Old directories are never edited or deleted.
 - Every version bump ships with a migration note in `schemas/MIGRATIONS.md`
   (created on first bump) stating what changed, why, and how a consumer
