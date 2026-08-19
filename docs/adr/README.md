@@ -24,6 +24,8 @@ approach, argue with the ADR rather than reopening the discussion from scratch.
 | 0014 | Management networking: single-NIC mirror default, dashboard binds to the management address |
 | 0015 | Licence map completion: website CC-BY-4.0/MIT, brand images all rights reserved |
 | 0016 | Evidence store on disk exhaustion: chain compaction, hashes and anchors retained |
+| 0017 | Machine-readable schemas: `schemas/v<N>/`, MIT, normative over the prose docs |
+| 0018 | Canonical JSON (RFC 8785) and detached signatures for all signed artifacts |
 
 New ADRs use `0000-template.md`. Number sequentially, never renumber, mark superseded
 rather than deleting.
