@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
+# The schemas are normative (ADR-0017); every worked example must validate.
+name: schemas
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install jsonschema
+      - run: python3 tools/validate-schemas.py
