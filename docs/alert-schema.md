@@ -3,6 +3,8 @@
 
 # Normalised alert schema
 
+> **Normative schema:** `schemas/v1/alert.schema.json` (ADR-0017). This document is explanatory; on disagreement the schema wins.
+
 Every detector — Suricata, Zeek, `phry-infer`, optional Slips — emits this shape onto
 the alert bus. The dashboard and the responder consume only this. Adding a detector must
 never require changes to consumers.

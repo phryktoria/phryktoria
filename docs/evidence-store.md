@@ -3,6 +3,8 @@
 
 # Evidence store
 
+> **Normative schemas:** `schemas/v1/evidence-record.schema.json` and `schemas/v1/evidence-anchor.schema.json` (ADR-0017). This document is explanatory; on disagreement the schemas win.
+
 Append-only, hash-chained, time-anchored records. Implemented by `phry-evidence`.
 
 ## What gets recorded

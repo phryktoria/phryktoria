@@ -3,6 +3,8 @@
 
 # Domain packs
 
+> **Normative schema:** `schemas/v1/pack-manifest.schema.json` (ADR-0017); the signing scheme is ADR-0018 (detached signature — the draft below showing an inline signature field is superseded). This document is explanatory; on disagreement the schema wins.
+
 The unit of vertical expansion (ADR-0010). Adding maritime, industrial OT or clinical
 support means authoring a pack — never changing core code.
 

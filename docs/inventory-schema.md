@@ -3,6 +3,8 @@
 
 # Asset inventory schema
 
+> **Normative schema:** `schemas/v1/asset.schema.json` (ADR-0017). This document is explanatory; on disagreement the schema wins.
+
 Implemented by `phry-inventory`. Defined in v0.1 because it cannot be reconstructed from
 alert logs later.
 
