@@ -77,6 +77,15 @@ Everything else in first-tasks survives unchanged.
 
 ### T2 — kas manifests build [v0.1]
 **Needs:** T1 · **Blocks:** T2b, T3
+**Infrastructure (decided 2026-08-19):** builds run on a remote builder, not the
+development laptop — an on-demand cloud VM (Hetzner CCX-class, dedicated vCPU,
+create→build→snapshot→delete lifecycle; `downloads/`+`sstate-cache/` persist in
+the snapshot), driven over SSH + tmux via `tools/remote-build.sh` (written in
+this task). The builder clones the public repo anonymously and holds no
+credentials or keys beyond throwaway dev signing keys (T4). Whether the
+long-term builder is a rented dedicated server or an on-premise machine is
+deliberately deferred to CI2, when nightly always-on requirements make the
+cost comparison real; the workflow layer is identical across all three.
 **Done when:** K1 fixed (repo `layers:` mapping), K2 verified/fixed (meta-perl), K3 fixed (BSP layerdep); all branches pinned to SHAs; `kas build` of a temporary `distro: poky` / `core-image-minimal` override completes and boots on a Pi 5 (restated per AUDIT C11); second build from fresh clone (shared downloads/sstate) succeeds; kas minimum version documented. If any upstream lacks a wrynose branch, **stop and amend ADR-0003** — do not improvise.
 **Est:** 1–2 (+build time) · **Constrained by:** ADR-0003, RULES.md rule 4 · **Irreversible:** no · **Proof:** hardware (boot)
 
