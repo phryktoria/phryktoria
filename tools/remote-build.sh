@@ -12,7 +12,9 @@
 set -euo pipefail
 
 NAME=${BUILDER_NAME:-phryktoria-builder}
-TYPE=${BUILDER_TYPE:-ccx43}
+# ccx33 fits the default 8-dedicated-vCPU account limit; move to ccx43 via
+# BUILDER_TYPE once the account qualifies for a limit increase, if needed.
+TYPE=${BUILDER_TYPE:-ccx33}
 LOCATION=${BUILDER_LOCATION:-fsn1}
 BASE_IMAGE=${BUILDER_IMAGE:-ubuntu-24.04}
 SSH_KEY_NAME=${BUILDER_SSH_KEY:-phryktoria-builder}
