@@ -45,6 +45,9 @@ cmd_up() {
   if [ -n "$(server_ip)" ]; then
     echo "already up at $(server_ip)"; return
   fi
+  # every create is a new machine identity (cloud-init regenerates host keys,
+  # IPs get reused) — start the builder's dedicated known_hosts fresh
+  : > "$HOME/.ssh/known_hosts.phryktoria"
   local snap fresh=0
   snap=$(latest_snapshot)
   if [ -n "$snap" ]; then
