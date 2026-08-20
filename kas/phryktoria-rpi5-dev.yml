@@ -4,7 +4,7 @@
 header:
   version: 14
   includes:
-    - phryktoria-rpi5.yml
+    - kas/phryktoria-rpi5.yml
 
 target: phryktoria-image
 
@@ -12,3 +12,5 @@ local_conf_header:
   dev: |
     PHRYKTORIA_SIGNING_KEYS = "dev"
     EXTRA_IMAGE_FEATURES += "tools-debug"
+  disk-discipline: |
+    INHERIT += "rm_work"

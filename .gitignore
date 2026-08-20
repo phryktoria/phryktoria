@@ -6,6 +6,9 @@
 build/
 downloads/
 sstate-cache/
+# kas layer checkouts (kas is run from the repository root)
+/openembedded-core/
+/meta-*/
 tmp/
 *.log
 .kas/

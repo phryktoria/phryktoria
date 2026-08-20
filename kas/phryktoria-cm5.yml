@@ -4,14 +4,19 @@
 header:
   version: 14
   includes:
-    - phryktoria-base.yml
+    - kas/phryktoria-base.yml
 
 machine: phryktoria-cm5
 target: phryktoria-image-full
 
 repos:
+  phryktoria:
+    layers:
+      layers/meta-phryktoria-bsp:
+
   meta-raspberrypi:
     url: https://git.yoctoproject.org/meta-raspberrypi
     branch: wrynose
+    commit: f62c67921474370829d24a4fa01ef88543f3906b
     layers:
       .:

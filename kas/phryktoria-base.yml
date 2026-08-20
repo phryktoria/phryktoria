@@ -1,5 +1,12 @@
 # SPDX-FileCopyrightText: © 2026 Outis Labs
 # SPDX-License-Identifier: MIT
+#
+# Yocto 6.0 "wrynose" LTS (ADR-0003). wrynose is not shipped through the
+# combined poky repository — poky ends at walnascar — so bitbake and
+# openembedded-core are pinned individually, with bitbake checked out at
+# openembedded-core/bitbake, the layout oe-init-build-env expects.
+# Every repository is pinned to an explicit commit (RULES.md rule 4);
+# the branch is recorded alongside for humans and for `kas checkout --update`.
 header:
   version: 14
 
@@ -8,18 +15,29 @@ target: phryktoria-image-minimal
 
 repos:
   phryktoria:
+    layers:
+      layers/meta-phryktoria-core:
+      layers/meta-phryktoria-distro:
 
-  poky:
-    url: https://git.yoctoproject.org/poky
-    # TODO: pin to a wrynose SHA before the first release build
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
     branch: wrynose
+    commit: ef022bf82d79015802309d14c28b13373ebe53f5
     layers:
       meta:
-      meta-poky:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.18"
+    commit: 0ad6c1c34a5e07a5f8dd66ab248c1e7b37b69fa9
+    path: openembedded-core/bitbake
+    layers:
+      .: disabled
 
   meta-openembedded:
     url: https://git.openembedded.org/meta-openembedded
     branch: wrynose
+    commit: 6bf0d8ad57b33950bab4c7f6c037e1ccb6f6e2eb
     layers:
       meta-oe:
       meta-python:
@@ -28,17 +46,22 @@ repos:
   meta-security:
     url: https://git.yoctoproject.org/meta-security
     branch: wrynose
+    commit: c0d1d6200e7a84c39fb940cb1f22aad4b0b3d808
     layers:
       .:
 
   meta-rauc:
     url: https://github.com/rauc/meta-rauc.git
     branch: wrynose
+    commit: 38da0e5866a953e664001ba90b5edad68d68cd5d
     layers:
       .:
 
 local_conf_header:
   standard: |
     CONF_VERSION = "2"
-    INHERIT += "create-spdx cve-check"
+    # wrynose replaced cve-check.bbclass with sbom-cve-check, enabled via the
+    # upstream config fragment (SBOM generation + CVE analysis on image SBOMs).
+    INHERIT += "create-spdx"
+    OE_FRAGMENTS += "core/yocto/sbom-cve-check"
     IMAGE_FSTYPES = "wic.bz2 wic.bmap"
