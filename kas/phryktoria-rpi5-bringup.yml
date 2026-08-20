@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: © 2026 Outis Labs
+# SPDX-License-Identifier: MIT
+#
+# TEMPORARY bring-up manifest (T2, AUDIT-001 C11). The committed manifests
+# target distro "phryktoria" and phryktoria-image-* — none of which exist
+# before T3 — so bring-up builds stock core-image-minimal under the poky
+# reference distro (meta-poky, from the meta-yocto repository) instead.
+# Delete this file, and the meta-yocto repo pin with it, when T3 lands.
+header:
+  version: 14
+  includes:
+    - kas/phryktoria-rpi5.yml
+
+distro: poky
+target: core-image-minimal
+
+repos:
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    commit: 1b132647002eea43a2c7a7f857f63f42dacbc26c
+    layers:
+      meta-poky:
+
+local_conf_header:
+  disk-discipline: |
+    INHERIT += "rm_work"
