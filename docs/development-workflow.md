@@ -34,6 +34,11 @@ Rules:
 
 - **`down` when you stop working.** The server bills while it exists, even
   powered off; a snapshot costs cents. `status` warns when billing is running.
+- **Minimal uptime is a project rule.** Prepare everything locally first —
+  edits, commits, pushes — then `up`, build immediately, `fetch`, `down`.
+  The server never exists while documentation is being written or decisions
+  are being thought about, and never overnight. Each work session records its
+  approximate spend.
 - The builder clones this repository **anonymously over HTTPS** and must never
   hold credentials, API tokens, or any private material. Development signing
   keys (throwaway by design, T4) are the only key material ever present.
