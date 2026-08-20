@@ -13,6 +13,36 @@
    rather than re-arguing.
 4. Structural changes require a new ADR in the same commit.
 
+## Remote builder
+
+Image builds run on an on-demand cloud build server, not the development
+machine (PLAN.md, T2 infrastructure note). The lifecycle is driven from the
+repository root:
+
+```bash
+tools/remote-build.sh up        # create (from latest snapshot if one exists;
+                                #   first ever boot bootstraps Ubuntu 24.04)
+tools/remote-build.sh build     # kas build in a tmux session, survives disconnects
+tools/remote-build.sh log       # follow the newest build log
+tools/remote-build.sh shell     # attach to the build tmux / get a shell
+tools/remote-build.sh fetch     # rsync deploy images to ./artifacts/
+tools/remote-build.sh status    # what exists, what is billing
+tools/remote-build.sh down      # snapshot + delete — ALWAYS end sessions with this
+```
+
+Rules:
+
+- **`down` when you stop working.** The server bills while it exists, even
+  powered off; a snapshot costs cents. `status` warns when billing is running.
+- The builder clones this repository **anonymously over HTTPS** and must never
+  hold credentials, API tokens, or any private material. Development signing
+  keys (throwaway by design, T4) are the only key material ever present.
+- Prerequisites on the driving machine: the `hcloud` CLI with an active
+  context for the project, and the builder SSH key (`~/.ssh/phryktoria-builder`).
+  Both are per-developer setup, never committed.
+- `downloads/` and `sstate-cache/` live under `/build` on the server and
+  persist through the snapshot cycle — cold builds are rare by design.
+
 ## Branches
 
 - `main` — always buildable. Protected.
