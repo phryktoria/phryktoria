@@ -22,6 +22,16 @@ apt-get install -yq \
 locale-gen en_US.UTF-8
 update-locale LANG=en_US.UTF-8
 
+# bitbake refuses to run as root: builds run as the unprivileged "builder"
+# user (tools/remote-build.sh wraps build commands in runuser).
+id builder >/dev/null 2>&1 || useradd -m -s /bin/bash builder
+
+# Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor, which
+# breaks bitbake's network isolation. Relax that single restriction.
+printf 'kernel.apparmor_restrict_unprivileged_userns = 0\n' \
+  > /etc/sysctl.d/60-yocto-userns.conf
+sysctl -q -p /etc/sysctl.d/60-yocto-userns.conf
+
 # kas in its own venv, on PATH for all users
 if [ ! -x /opt/kas/bin/kas ]; then
   python3 -m venv /opt/kas
@@ -29,13 +39,16 @@ if [ ! -x /opt/kas/bin/kas ]; then
   ln -sf /opt/kas/bin/kas /usr/local/bin/kas
 fi
 
-# Build tree layout; caches under /build persist into snapshots
+# Build tree layout; caches under /build persist into snapshots.
+# Everything under /build belongs to the builder user.
 mkdir -p /build/logs
 if [ -d /build/phryktoria/.git ]; then
-  git -C /build/phryktoria pull --ff-only
+  runuser -u builder -- git -C /build/phryktoria pull --ff-only
 else
-  git clone https://github.com/phryktoria/phryktoria.git /build/phryktoria
+  runuser -u builder -- git clone \
+    https://github.com/phryktoria/phryktoria.git /build/phryktoria
 fi
+chown -R builder:builder /build
 
 # Key-only SSH, belt and braces (cloud images default to this already)
 install -m 0644 /dev/stdin /etc/ssh/sshd_config.d/99-key-only.conf <<'EOF'

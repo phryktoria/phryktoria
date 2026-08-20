@@ -69,7 +69,8 @@ cmd_up() {
     echo "bootstrapping ..."
     ssh "${SSH_OPTS[@]}" "root@$ip" 'bash -s' < "$HERE/builder-bootstrap.sh"
   else
-    ssh "${SSH_OPTS[@]}" "root@$ip" 'git -C /build/phryktoria pull --ff-only'
+    ssh "${SSH_OPTS[@]}" "root@$ip" \
+      'runuser -u builder -- git -C /build/phryktoria pull --ff-only'
   fi
   echo "up at $ip — billing is running; remember: $0 down"
 }
@@ -78,9 +79,10 @@ cmd_build() {
   local kas_file=${1:-kas/phryktoria-rpi5-dev.yml}
   local ip; ip=$(server_ip); [ -n "$ip" ] || die "not up (run: $0 up)"
   local log="/build/logs/build-$(date +%Y%m%d-%H%M%S).log"
+  # bitbake refuses to run as root: the build runs as the "builder" user
   ssh "${SSH_OPTS[@]}" "root@$ip" \
-    "tmux has-session -t build 2>/dev/null && exit 42;
-     tmux new-session -d -s build \
+    "runuser -u builder -- tmux has-session -t build 2>/dev/null && exit 42;
+     runuser -u builder -- tmux new-session -d -s build \
      \"bash -lc 'cd /build/phryktoria && git pull --ff-only && kas build $kas_file 2>&1 | tee $log'\"" \
     || { [ $? -eq 42 ] && die "a build session is already running (use: $0 log / $0 shell)"; }
   echo "build started in tmux session 'build', logging to $log"
@@ -95,7 +97,8 @@ cmd_log() {
 
 cmd_shell() {
   local ip; ip=$(server_ip); [ -n "$ip" ] || die "not up (run: $0 up)"
-  ssh -t "${SSH_OPTS[@]}" "root@$ip" 'tmux attach -t build 2>/dev/null || bash -l'
+  ssh -t "${SSH_OPTS[@]}" "root@$ip" \
+    'runuser -u builder -- tmux attach -t build 2>/dev/null || bash -l'
 }
 
 cmd_fetch() {
@@ -116,7 +119,8 @@ cmd_status() {
 
 cmd_down() {
   local ip; ip=$(server_ip); [ -n "$ip" ] || die "not up — nothing to do"
-  if ssh "${SSH_OPTS[@]}" "root@$ip" 'tmux has-session -t build 2>/dev/null'; then
+  if ssh "${SSH_OPTS[@]}" "root@$ip" \
+       'runuser -u builder -- tmux has-session -t build 2>/dev/null'; then
     die "a build session is still running; finish or kill it first ($0 shell)"
   fi
   echo "snapshotting (this can take a few minutes) ..."
