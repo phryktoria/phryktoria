@@ -311,11 +311,12 @@ Order within phase per AUDIT D5: inventory and the pack skeleton first (demo val
 
 ## Continuous track W — Website
 
-- **W1 — SPDX/licence pass on website files** — folded into T1 (AUDIT G7/W1).
-- **W2 — Accessibility + wording fixes** [Phase 1, anytime] — lang tags, scope attrs, aria-current, 404 canonical, colophon (AUDIT W3–W6). **Est:** ½.
-- **W3 — Legal pages completed** [before site announcement, human+counsel] — imprint on incorporation, privacy TODOs (retention period, controller identity). Site can *deploy* before *announcement* (NAMING.md gate is the trademark clearance).
-- **W4 — Deploy to GoDaddy** [after T0.3 + W2] — per DEPLOY.md including its verification checklist; lftp credential/exclude fixes (AUDIT W7). **Est:** ½ + human (cPanel).
-- **W5 — security.txt annual refresh** — recurring; expiry 2027-08-17; add PGP key and uncomment `Encryption:` when G5 is resolved. Calendar item, not a session.
+**Moved 2026-08-21:** the website is now developed in its own repository;
+`website/**` was removed from this one (ADR-0015 amendment). W1 was already
+folded into T1 and is done. W2–W5 (accessibility fixes, legal pages, deploy,
+security.txt refresh) are tracked in the website repository's own plan — the
+announcement gate (W3 before announcement; NAMING.md trademark clearance)
+binds regardless of where the site lives.
 
 ---
 

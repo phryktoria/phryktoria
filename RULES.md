@@ -47,10 +47,12 @@ is permanently open and `docs/adr/0002-licensing.md` for the licence split.
 |---|---|
 | `layers/**` (recipes, .bb, .bbappend, conf) | `MIT` |
 | `components/**` (application code) | `AGPL-3.0-only` |
-| `docs/**`, root `*.md`, `website/**` pages and docs | `CC-BY-4.0` |
+| `docs/**`, root `*.md` | `CC-BY-4.0` |
 | `kas/**`, `tools/**`, `schemas/**` | `MIT` |
-| `.github/**`, repo dotfiles, website CSS/JS and plumbing (`.htaccess`, `robots.txt`, `sitemap.xml`, `security.txt`) | `MIT` |
-| Brand images (`website/public/assets/img/**`) | `LicenseRef-Outis-Labs-Brand` — all rights reserved (ADR-0015) |
+| `.github/**`, repo dotfiles | `MIT` |
+
+Brand artwork is not in this repository; it is all rights reserved, and no
+licence here grants trademark rights (ADR-0015, `GOVERNANCE.md`).
 
 Copyright line on every file: `SPDX-FileCopyrightText: © 2026 Outis Labs`
 
@@ -86,8 +88,9 @@ Copyright line on every file: `SPDX-FileCopyrightText: © 2026 Outis Labs`
 - `components/phry-packd` — domain pack and entitlement manager.
 - `docs/adr` — architecture decision records. Read before proposing alternatives.
 - `kas` — build manifests. All builds go through kas, never raw `bitbake` setup.
-- `website` — outislabs.com. Static HTML, no build step, no third-party requests.
-  See `website/README.md` before editing; the CSP forbids external resources by design.
+
+The outislabs.com website is maintained in a separate repository; product-site
+content does not live here (ADR-0015 amendment, 2026-08-21).
 
 ## How to work in this repo
 

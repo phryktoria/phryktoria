@@ -10,13 +10,16 @@ identifier; the authoritative mapping is:
 |---|---|---|
 | `layers/**` | `MIT` | Yocto community norm; recipes carry no moat and reuse is the point |
 | `components/**` | `AGPL-3.0-only` | Our application code; the network clause protects the commercial model |
-| `docs/**`, root `*.md`, `website/**` pages and docs | `CC-BY-4.0` | Frictionless reuse |
+| `docs/**`, root `*.md` | `CC-BY-4.0` | Frictionless reuse |
 | `kas/**`, `tools/**` | `MIT` | Build tooling |
 | `schemas/**` | `MIT` | Interface definitions; third-party tooling must be able to embed them (ADR-0017) |
-| `.github/**`, repo dotfiles, website CSS/JS and plumbing | `MIT` | Tooling and config |
-| `website/public/assets/img/**` (brand images) | `LicenseRef-Outis-Labs-Brand` | Trademark artwork is all rights reserved — the software licence grants no trademark rights (ADR-0015, `GOVERNANCE.md`) |
+| `.github/**`, repo dotfiles | `MIT` | Tooling and config |
 
 Full licence texts are in `LICENSES/` (REUSE-compatible layout).
+
+The Outis Labs and Phryktoria names, logos and brand artwork are not in this
+repository and are all rights reserved; no licence above grants trademark
+rights (ADR-0015, `GOVERNANCE.md`).
 
 ## Third-party components
 

@@ -1,6 +1,0 @@
-# SPDX-FileCopyrightText: © 2026 Outis Labs
-# SPDX-License-Identifier: MIT
-User-agent: *
-Allow: /
-
-Sitemap: https://outislabs.com/sitemap.xml

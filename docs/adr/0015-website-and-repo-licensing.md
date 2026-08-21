@@ -50,3 +50,19 @@ distribution is not. Forks may use the code, not the name or the marks.
   and is an odd licence for CSS/JS; rejected.
 - **CC0 for plumbing files** — a fourth licence in the tree for negligible
   benefit over MIT; rejected to keep the licence count low.
+
+## Amendment — 2026-08-21: the website left this repository
+
+The outislabs.com site is now developed in a dedicated repository; `website/**`
+was removed from this one, and product-site content will not return here. The
+decisions above are unchanged in substance and travel with the files:
+
+- The `website/**` and brand-image rows leave the licence map because the paths
+  no longer exist, not because the licensing changed.
+- `LICENSES/LicenseRef-Outis-Labs-Brand.txt` moved out with the brand artwork
+  (REUSE lint fails on a licence no file uses). The brand terms it stated —
+  unmodified referential use permitted, use as the branding of any product,
+  fork or distribution not — now apply from the website repository.
+- The trademark position stands: brand artwork is all rights reserved, and no
+  licence in this repository grants trademark rights (`GOVERNANCE.md`; the
+  licence maps keep a note saying so).

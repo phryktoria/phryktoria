@@ -50,7 +50,6 @@ See `docs/build.md` for the full setup and `docs/hardware.md` for what to buy.
 | `docs/config-schema.md` | The single source of truth config format |
 | `docs/alert-schema.md` | Normalised alert schema all detectors emit |
 | `NAMING.md` | Name status, clearance state, how to change it |
-| `website/` | outislabs.com — static site, deployment instructions |
 
 ## Licence
 
